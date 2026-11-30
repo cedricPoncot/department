@@ -1,0 +1,97 @@
+<main class="travel-app" data-controller="map" data-map-data-url="<%= asset_path("departements.geojson") %>">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">LC</span>
+      <div>
+        <p>Mes voyage</p>
+        <h1>Les départements</h1>
+      </div>
+    </div>
+    <div class="progress-card">
+      <div>
+        <span><strong data-map-target="visitedCount"><%= @trips.count(&:visited?) %></strong> / 101</span>
+        <small>départements visités</small>
+      </div>
+      <div class="progress-track"><div class="progress-fill" data-map-target="progress"></div></div>
+    </div>
+  </header>
+
+  <section class="content-grid">
+    <div class="map-card">
+      <div class="map-heading">
+        <div>
+          <p>CARTE DE FRANCE</p>
+          <h2>Explorez les territoires</h2>
+        </div>
+        <div class="legend">
+          <span><i class="visited-dot"></i> Visité</span>
+          <span><i class="unvisited-dot"></i> À visiter</span>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <svg id="department-map" data-map-target="map" viewBox="0 0 760 650" role="img" aria-label="Carte des départements français"></svg>
+        <div class="map-controls" aria-label="Contrôles de zoom">
+          <button type="button" data-action="map#zoomIn" aria-label="Zoomer">+</button>
+          <button type="button" data-action="map#zoomOut" aria-label="Dézoomer">−</button>
+          <button class="zoom-reset" type="button" data-action="map#resetZoom" aria-label="Réinitialiser le zoom">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.68M4 4v4.68h4.68"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="roulette-card">
+      <div class="roulette-heading">
+        <p>DESTINATION</p>
+        <h2>Où partir ensuite ?</h2>
+      </div>
+      <div class="roulette" data-map-target="roulette">
+        <div class="roulette-ring">
+          <span class="roulette-arrow"></span>
+          <div class="roulette-center">
+            <small>PROCHAIN</small>
+            <strong data-map-target="rouletteCode">?</strong>
+            <span data-map-target="rouletteName">Département</span>
+          </div>
+        </div>
+      </div>
+      <button class="roulette-button" type="button" data-action="map#spin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/></svg>
+        Faire tourner
+      </button>
+    </aside>
+  </section>
+
+  <dialog class="department-dialog" data-map-target="dialog">
+    <form method="dialog" class="dialog-shell" data-map-target="form" data-action="submit->map#save">
+      <button class="dialog-close" type="button" data-action="map#close" aria-label="Fermer">×</button>
+      <input type="hidden" name="code" data-map-target="code">
+      <div class="dialog-photo" data-map-target="photoPreview">
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 24 24"><path d="M4 17l4-4 3 3 4-5 5 6M4 5h16v14H4z"/></svg>
+          <span>Ajouter une photo souvenir</span>
+        </div>
+      </div>
+      <div class="dialog-fields">
+        <p class="dialog-code" data-map-target="codeLabel">DÉPARTEMENT</p>
+        <h2 data-map-target="dialogName">Département</h2>
+
+        <label>
+          Date du voyage
+          <input type="date" name="trip[visited_on]" data-map-target="visitedOn">
+        </label>
+        <label>
+          Souvenirs
+          <textarea name="trip[description]" rows="4" placeholder="Votre plus beau souvenir..." data-map-target="description"></textarea>
+        </label>
+        <label class="photo-input">
+          Photo souvenir
+          <input type="file" name="trip[photo]" accept="image/*" data-map-target="photo">
+        </label>
+        <button class="save-button" type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="trips-data" data-map-target="tripsData"><%= raw @trips.map { |trip| { code: trip.code, name: trip.name, visited: trip.visited?, description: trip.description, visited_on: trip.visited_on, photo_url: trip.photo.attached? ? url_for(trip.photo) : nil } }.to_json %></div>
+</main>
