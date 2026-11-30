@@ -13,13 +13,12 @@
 # gem "pg"
 #
 production:
-  primary: &primary_production
-    <<: *default
-    url: <%= ENV["DATABASE_URL"] %>
-    database: department_production
-    username: department
-    password: <%= ENV["DEPARTMENT_DATABASE_PASSWORD"] %>
-    host: 127.0.0.1
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
+  database: department_production
+  username: department
+  password: <%= ENV["DEPARTMENT_DATABASE_PASSWORD"] %>
+  host: 127.0.0.1
 development:
   <<: *default
   database: department_development
