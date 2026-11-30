@@ -256,7 +256,6 @@ export default class extends Controller {
       this.rouletteNameTarget.textContent = "Tous les départements !"
       return
     }
-    this.rouletteTarget.classList.add("is-spinning")
     let index = 0
     const interval = setInterval(() => {
       const preview = unvisited[index % unvisited.length]
@@ -266,7 +265,6 @@ export default class extends Controller {
     }, 90)
     setTimeout(() => {
       clearInterval(interval)
-      this.rouletteTarget.classList.remove("is-spinning")
       const selected = unvisited[Math.floor(Math.random() * unvisited.length)]
       this.rouletteCodeTarget.textContent = selected.code
       this.rouletteNameTarget.textContent = selected.name

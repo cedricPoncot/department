@@ -202,7 +202,7 @@ body {
   box-shadow: 0 12px 30px rgba(41,64,106,.12), inset 0 0 0 1px #dfe5ef;
   transition: transform 1.7s cubic-bezier(.12,.78,.18,1);
 }
-.roulette.is-spinning .roulette-ring { transform: rotate(1080deg); }
+.roulette-ring { transform: rotate(1080deg); }
 .roulette-arrow {
   position: absolute;
   z-index: 3;
